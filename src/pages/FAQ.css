@@ -1,0 +1,72 @@
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.accordion-item {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.accordion-item.open {
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 20px rgba(217, 119, 6, 0.1);
+}
+
+.accordion-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: none;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-color);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.accordion-header:hover {
+  background-color: var(--bg-color);
+}
+
+.accordion-item.open .accordion-header {
+  color: var(--color-primary);
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.acc-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out;
+}
+
+.accordion-item.open .accordion-content {
+  max-height: 500px; /* arbitrary large value */
+}
+
+.accordion-body {
+  padding: 1.5rem 2rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-color);
+  opacity: 0.9;
+  background-color: var(--bg-color);
+}
